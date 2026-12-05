@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!--Created by Stan Pieklo and Claude AI Sonet 5.5 on  11/6/26;edited on 12/4/26-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Base Camp: Learn Binary, Decimal & Hex</title>
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#000;--surface:#12182b;--ink:#eaf0ff;--mute:#9aa7c7;--line:#2c3856;--blue:#6f8cff;--lamp:#ffc233;--lampink:#2a1c00;--ok:#4cd08a;--bad:#ff6b80;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--surface:#18213a;--ink:#eaf0ff;--mute:#9aa7c7;--line:#2c3856;--blue:#6f8cff;--lamp:#ffc233;--lampink:#2a1c00;--ok:#4cd08a;--bad:#ff6b80}}
+:root[data-theme="dark"]{--bg:#000;--surface:#18213a;--ink:#eaf0ff;--mute:#9aa7c7;--line:#2c3856;--blue:#6f8cff;--lamp:#ffc233;--lampink:#2a1c00;--ok:#4cd08a;--bad:#ff6b80}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+.mono{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace}
+main{max-width:640px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:1.4rem;margin:0}
+.stats{display:flex;align-items:center;gap:14px;color:var(--mute);font-size:.9rem}
+.stats b{color:var(--ink);font-size:1.1rem}
+nav{display:flex;gap:6px;margin:14px 0;background:var(--surface);padding:5px;border-radius:12px;border:1px solid var(--line)}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-weight:700;padding:9px 4px;border-radius:8px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--blue);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.big{font-size:clamp(2rem,10vw,3.2rem);font-weight:700;text-align:center;margin:8px 0;word-break:break-all}
+.tag{display:block;text-align:center;color:var(--mute)}
+.bits{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:18px 0 8px}
+.bit{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 0 6px;cursor:pointer;font:inherit;transition:transform .12s,background .12s}
+.bit:active{transform:scale(.94)}
+.bit .d{font-size:1.5rem;font-weight:700;line-height:1.2}
+.bit .p{font-size:.72rem;color:var(--mute)}
+.bit[aria-pressed="true"]{background:var(--lamp);border-color:var(--lamp);color:var(--lampink);box-shadow:0 0 16px color-mix(in srgb,var(--lamp) 60%,transparent)}
+.bit[aria-pressed="true"] .p{color:var(--lampink)}
+.readout{display:flex;justify-content:space-around;text-align:center;margin-top:10px}
+.readout div{font-size:.8rem;color:var(--mute)}
+.readout b{display:block;font-size:1.3rem;color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:14px}
+input[type=text]{flex:1;min-width:0;font:inherit;font-size:1.3rem;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;cursor:pointer}
+.btn.alt{background:none;color:var(--blue);border:2px solid var(--blue)}
+.msg{min-height:3em;margin-top:12px;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.msg small{display:block;font-weight:400;color:var(--mute)}
+.lv{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.lv button{border:2px solid var(--line);background:none;color:var(--mute);font:inherit;padding:4px 12px;border-radius:20px;cursor:pointer}
+.lv button[aria-pressed="true"]{border-color:var(--blue);color:var(--blue);font-weight:700}
+.prog{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .25s}
+table{width:100%;border-collapse:collapse;text-align:center;margin:10px 0}
+th,td{padding:5px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600}
+.wrap{overflow-x:auto}
+p{margin:8px 0}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Base Camp</h1>
+  <div class="stats"><span>Score <b id="score">0</b></span><span>Streak <b id="streak">0</b></span><span>Best <b id="best">0</b></span><button class="btn alt" id="reset" style="padding:3px 12px">New game</button></div>
+</header>
+<nav role="tablist">
+  <button role="tab" data-t="learn" aria-selected="true">Learn</button>
+  <button role="tab" data-t="flip" aria-selected="false">Flip bits</button>
+  <button role="tab" data-t="conv" aria-selected="false">Convert</button>
+</nav>
+
+<section id="learn" class="card">
+  <p><b>Decimal</b> uses 10 digits (0–9). Each place is worth 10× the one to its right.</p>
+  <p><b>Binary</b> uses 2 digits (0 and 1). Each place doubles: 1, 2, 4, 8, 16, 32, 64, 128. A 1 means "count this place."</p>
+  <p><b>Hexadecimal</b> uses 16 digits: 0–9, then A–F for 10–15. Each place is worth 16×, and one hex digit equals exactly four bits.</p>
+  <p class="mono" style="text-align:center;font-size:1.1rem">1010 1101₂ = 128+32+8+4+1 = 173 = AD₁₆</p>
+  <div class="wrap"><table class="mono">
+    <tr><th>Dec</th><th>Bin</th><th>Hex</th><th>Dec</th><th>Bin</th><th>Hex</th></tr>
+    <tr><td>0</td><td>0000</td><td>0</td><td>8</td><td>1000</td><td>8</td></tr>
+    <tr><td>1</td><td>0001</td><td>1</td><td>9</td><td>1001</td><td>9</td></tr>
+    <tr><td>2</td><td>0010</td><td>2</td><td>10</td><td>1010</td><td>A</td></tr>
+    <tr><td>3</td><td>0011</td><td>3</td><td>11</td><td>1011</td><td>B</td></tr>
+    <tr><td>4</td><td>0100</td><td>4</td><td>12</td><td>1100</td><td>C</td></tr>
+    <tr><td>5</td><td>0101</td><td>5</td><td>13</td><td>1101</td><td>D</td></tr>
+    <tr><td>6</td><td>0110</td><td>6</td><td>14</td><td>1110</td><td>E</td></tr>
+    <tr><td>7</td><td>0111</td><td>7</td><td>15</td><td>1111</td><td>F</td></tr>
+  </table></div>
+  <p>Tip: to go from binary to hex, split the bits into groups of four and look each group up in the table.</p>
+  <div class="row"><button class="btn" data-go="flip">Play Flip bits</button><button class="btn alt" data-go="conv">Play Convert</button></div>
+</section>
+
+<section id="flip" class="card hide">
+  <span class="tag" id="fTag"></span>
+  <div class="big mono" id="fTarget"></div>
+  <div class="bits" id="bits"></div>
+  <div class="readout mono"><div>Your decimal<b id="rDec">0</b></div><div>Your binary<b id="rBin">0000 0000</b></div><div>Your hex<b id="rHex">00</b></div></div>
+  <div class="msg" id="fMsg" aria-live="polite">Tap the switches until your number matches the target.</div>
+  <div class="row"><button class="btn alt" id="fSkip">New number</button></div>
+</section>
+
+<section id="conv" class="card hide">
+  <div class="lv" id="lv"></div>
+  <div class="prog"><i id="prog" style="width:0"></i></div>
+  <span class="tag" id="cTag"></span>
+  <div class="big mono" id="cQ"></div>
+  <form class="row" id="cForm" autocomplete="off" onsubmit="return false">
+    <input type="text" id="cIn" aria-label="Your answer" autocapitalize="characters" spellcheck="false" inputmode="text">
+    <button class="btn" id="cGo" type="submit">Check</button>
+  </form>
+  <div class="msg" id="cMsg" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var score=0,streak=0,best=0;
+  try{localStorage.removeItem("basecamp-best")}catch(e){}
+  function upd(){$("#score").textContent=score;$("#streak").textContent=streak;$("#best").textContent=best}
+  function addPoints(p){score+=p;if(score>best)best=score;upd()}
+  var rnd=function(a,b){return a+Math.floor(Math.random()*(b-a+1))};
+  function grp(s,n){var out=[];while(s.length%n)s="0"+s;for(var i=0;i<s.length;i+=n)out.push(s.slice(i,i+n));return out.join(" ")}
+  var bin=function(n,w){var s=n.toString(2);while(s.length<(w||0))s="0"+s;return grp(s,4)};
+  var hex=function(n){return n.toString(16).toUpperCase()};
+
+  /* tabs */
+  function show(t){
+    document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t)});
+    ["learn","flip","conv"].forEach(function(id){$("#"+id).classList.toggle("hide",id!==t)});
+    if(t==="conv"&&!cq)startRound();
+    if(t==="conv")$("#cIn").focus();
+  }
+  document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+  document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+
+  /* ---- Flip bits ---- */
+  var bitsEl=$("#bits"),state=[0,0,0,0,0,0,0,0],target=0,done=false;
+  for(var i=0;i<8;i++){(function(i){
+    var b=document.createElement("button");b.className="bit";b.setAttribute("aria-pressed","false");
+    b.setAttribute("aria-label","Bit worth "+Math.pow(2,7-i));
+    b.innerHTML='<span class="d mono">0</span><span class="p mono">'+Math.pow(2,7-i)+'</span>';
+    b.onclick=function(){if(done)return;state[i]^=1;draw();check()};
+    bitsEl.appendChild(b);
+  })(i)}
+  function val(){return state.reduce(function(a,v){return a*2+v},0)}
+  function draw(){
+    var v=val();
+    bitsEl.querySelectorAll(".bit").forEach(function(b,i){b.setAttribute("aria-pressed",state[i]===1);b.querySelector(".d").textContent=state[i]});
+    $("#rDec").textContent=v;$("#rBin").textContent=bin(v,8);$("#rHex").textContent=hex(v);
+  }
+  function newTarget(){
+    state=[0,0,0,0,0,0,0,0];done=false;
+    target=rnd(1,Math.min(255,15+Math.floor(streak*12)+20));
+    var asHex=Math.random()<0.4;
+    $("#fTag").textContent=asHex?"Make this hex number":"Make this decimal number";
+    $("#fTarget").textContent=asHex?hex(target)+"₁₆":target;
+    $("#fMsg").className="msg";$("#fMsg").textContent="Tap the switches until your number matches the target.";
+    draw();
+  }
+  function check(){
+    if(val()!==target)return;
+    done=true;streak++;addPoints(10+Math.min(streak,10)*2);
+    var m=$("#fMsg");m.className="msg ok";
+    m.innerHTML="Nailed it! "+target+" = "+bin(target,8)+" = "+hex(target)+"<small>Next number coming up…</small>";
+    setTimeout(newTarget,1600);
+  }
+  $("#fSkip").onclick=function(){streak=0;upd();newTarget()};
+  newTarget();
+
+  /* ---- Convert ---- */
+  var levels={Easy:15,Medium:255,Hard:4095},lvl="Easy",cq=null,qn=0,right=0,locked=false,TOTAL=10;
+  var lvEl=$("#lv");
+  Object.keys(levels).forEach(function(k){
+    var b=document.createElement("button");b.textContent=k;b.setAttribute("aria-pressed",k===lvl);
+    b.onclick=function(){lvl=k;lvEl.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x.textContent===k)});startRound();$("#cIn").focus()};
+    lvEl.appendChild(b);
+  });
+  var kinds=[["dec","bin"],["bin","dec"],["dec","hex"],["hex","dec"],["bin","hex"],["hex","bin"]];
+  var names={dec:"decimal",bin:"binary",hex:"hexadecimal"};
+  var radix={dec:10,bin:2,hex:16};
+  function fmt(n,k){return k==="dec"?""+n:k==="bin"?bin(n):hex(n)}
+  function startRound(){qn=0;right=0;cq=null;nextQ()}
+  function nextQ(){
+    locked=false;
+    if(qn>=TOTAL){
+      $("#cTag").textContent="Round complete";$("#cQ").textContent=right+" / "+TOTAL;
+      $("#cMsg").className="msg";$("#cMsg").innerHTML="Press Check to play another round, or pick a different level.";
+      cq={end:true};$("#prog").style.width="100%";$("#cIn").value="";$("#cGo").textContent="New round";return;
+    }
+    $("#cGo").textContent="Check";
+    var k=kinds[rnd(0,kinds.length-1)],n=rnd(1,levels[lvl]);
+    cq={n:n,from:k[0],to:k[1]};
+    $("#cTag").textContent="Convert "+names[k[0]]+" to "+names[k[1]];
+    $("#cQ").textContent=fmt(n,k[0])+(k[0]==="bin"?"₂":k[0]==="hex"?"₁₆":"");
+    $("#cIn").value="";$("#cMsg").textContent="";$("#cMsg").className="msg";
+    $("#prog").style.width=(qn/TOTAL*100)+"%";
+    $("#cIn").focus();
+  }
+  function submit(){
+    if(cq&&cq.end){startRound();return}
+    var raw=$("#cIn").value.replace(/\s|_/g,"").replace(/^0x/i,"");
+    if(locked){qn++;nextQ();return}
+    if(!raw){$("#cMsg").className="msg bad";$("#cMsg").textContent="Type your answer first.";return}
+    var re={dec:/^[0-9]+$/,bin:/^[01]+$/,hex:/^[0-9a-f]+$/i}[cq.to];
+    if(!re.test(raw)){$("#cMsg").className="msg bad";$("#cMsg").textContent="Use only "+(cq.to==="bin"?"0 and 1":cq.to==="dec"?"digits 0–9":"0–9 and A–F")+" in a "+names[cq.to]+" answer.";return}
+    var ok=parseInt(raw,radix[cq.to])===cq.n;
+    locked=true;var m=$("#cMsg");
+    var ans=fmt(cq.n,cq.to);
+    if(ok){right++;streak++;addPoints(10+Math.min(streak,10)*2);m.className="msg ok";m.innerHTML="Correct!<small>Press Enter for the next question.</small>"}
+    else{streak=0;upd();m.className="msg bad";m.innerHTML="Not quite. Answer: "+ans+"<small>"+cq.n+" = "+bin(cq.n)+" (binary) = "+hex(cq.n)+" (hex). Press Enter to continue.</small>"}
+  }
+  $("#cForm").addEventListener("submit",function(e){e.preventDefault();submit()});
+  $("#reset").onclick=function(){
+    score=0;streak=0;best=0;
+    try{localStorage.removeItem("basecamp-best")}catch(e){}
+    upd();
+    newTarget();startRound();
+    if(!$("#conv").classList.contains("hide"))$("#cIn").focus();
+  };
+  upd();
+})();
+</script>
+</body>
+</html>
