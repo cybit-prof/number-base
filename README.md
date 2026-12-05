@@ -1,2 +1,2 @@
 # number-base  
-Game is to learn converting decimal, binary, and hexadecimal.  
+Play a game to learn how to convert decimal, binary, and hexadecimal.  
